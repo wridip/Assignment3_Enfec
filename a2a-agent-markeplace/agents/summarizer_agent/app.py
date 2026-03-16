@@ -15,7 +15,15 @@ def execute():
     task_id = data["task_id"]
     text = data["input"]
 
-    prompt = f"Summarize this text in 2-3 sentences:\n\n{text}"
+    prompt = f"""
+You are a helpful assistant.
+Summarize the following text in 2-3 concise sentences.
+
+Text:
+{text}
+
+Summary:
+"""
 
     try:
 
@@ -25,16 +33,20 @@ def execute():
                 "model": "llama3",
                 "prompt": prompt,
                 "stream": False
-            }
+            },
+            timeout=60
         )
 
-        data = response.json()["response"]
-        summary = data.get("response", "No summary generated.")
+        #To detect LLM error/crash
+        response.raise_for_status() 
+        
+        result = response.json()
+        summary = result.get("response", "No summary generated.")
 
         return jsonify({
             "task_id": task_id,
             "status": "success",
-            "result": summary,
+            "result": summary.strip(),
             "error": None
         })
 
