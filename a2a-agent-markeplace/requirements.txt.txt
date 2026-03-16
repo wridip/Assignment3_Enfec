@@ -1,0 +1,7 @@
+django
+djangorestframework
+requests
+flask
+requests
+streamlit
+psycopg2-binary

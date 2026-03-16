@@ -1,0 +1,4 @@
+/a2a-agent-markeplace/venv
+/a2a-agent-markeplace/registry/registry/__pycache__
+*.pyc
+/a2a-agent-markeplace/registry/agents/migrations
